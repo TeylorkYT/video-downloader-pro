@@ -15,6 +15,10 @@
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Android%20%7C%20iOS-lightgrey.svg" alt="Plataformas" />
 </p>
 
+> [!WARNING]
+> **Herramienta para uso personal — no para redistribuir contenido protegido.**
+> Este proyecto está pensado para descargar videos propios o sobre los que tengas permiso explícito. **No debe utilizarse para redistribuir, republicar, vender ni compartir contenido protegido por derechos de autor.** Respeta los términos de servicio de cada plataforma y la legislación aplicable. Los autores no se hacen responsables del uso indebido de la herramienta.
+
 ---
 
 ## Descripción
@@ -183,7 +187,12 @@ npm test
 
 ## Aviso legal
 
-Este proyecto se distribuye con fines educativos y de uso personal. Descarga únicamente contenido sobre el que tengas derechos o permiso explícito. Respeta los términos de servicio y las leyes de derechos de autor de cada plataforma. Los autores no se responsabilizan del uso indebido de la herramienta.
+Este proyecto se distribuye con fines educativos y de uso personal. **No es una herramienta para redistribuir contenido protegido.**
+
+- Descarga únicamente contenido propio o sobre el que tengas derechos o permiso explícito.
+- **No está permitido** usar esta herramienta para redistribuir, republicar, vender o compartir material protegido por derechos de autor.
+- Respeta los términos de servicio y las leyes de derechos de autor de cada plataforma.
+- Los autores no se responsabilizan del uso indebido de la herramienta ni de las consecuencias legales que pueda acarrear.
 
 ---
 
