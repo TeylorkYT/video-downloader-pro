@@ -1,0 +1,64 @@
+# ─── Dependencias ────────────────────────────────────────────────
+node_modules/
+**/node_modules/
+
+# ─── Descargas (contenido multimedia generado por el usuario) ────
+downloads/*
+!downloads/.gitkeep
+
+# ─── Variables de entorno y secretos ─────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# ─── Expo / React Native ─────────────────────────────────────────
+.expo/
+.expo-shared/
+app/.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+.metro-health-check*
+app/ios/
+app/android/
+ios/
+android/
+
+# ─── Builds y artefactos ─────────────────────────────────────────
+build/
+out/
+release/
+*.asar
+*.apk
+*.aab
+*.exe
+*.msi
+
+# ─── Logs ────────────────────────────────────────────────────────
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+pnpm-debug.*
+
+# ─── Cobertura de pruebas ────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ─── Sistema operativo y editores ────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ─── Temporales ──────────────────────────────────────────────────
+temp_*_shortcut.vbs
+*.tmp

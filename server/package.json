@@ -1,0 +1,29 @@
+{
+  "name": "video-downloader-backend",
+  "version": "1.0.0",
+  "description": "Backend server for video download extraction using Cobalt API and yt-dlp fallback",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "app": "electron .",
+    "server": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "jest --verbose",
+    "download": "node scripts/download.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "yt-dlp-exec": "^1.0.2"
+  },
+  "devDependencies": {
+    "electron": "^44.5.1",
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/__tests__/**/*.test.js"
+    ]
+  }
+}

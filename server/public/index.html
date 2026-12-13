@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Downloader Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- Custom Desktop Window Bar -->
+  <header class="app-titlebar">
+    <div class="titlebar-left">
+      <div class="app-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" stroke="url(#logo-grad)"/>
+          <polygon points="10 8 16 12 10 16 10 8" fill="url(#logo-grad)"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#ec4899"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="app-title">Video Downloader Pro</span>
+      <span class="app-badge">Desktop Edition</span>
+    </div>
+    <div class="titlebar-center">
+      <div class="status-indicator" id="system-status">
+        <span class="status-dot"></span>
+        <span class="status-text">Listo para descargar</span>
+      </div>
+    </div>
+    <div class="titlebar-right">
+      <button class="titlebar-btn" id="btn-open-folder" title="Abrir carpeta de descargas en Windows Explorer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Abrir Carpeta</span>
+      </button>
+      <button class="titlebar-btn" id="btn-refresh" title="Actualizar lista">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-main">
+    <!-- Download Box Card -->
+    <section class="card downloader-card">
+      <div class="card-glow"></div>
+      
+      <div class="card-header">
+        <div class="section-title-wrap">
+          <h1 class="section-title">Descarga cualquier video en HD</h1>
+          <p class="section-desc">Compatible con Facebook (Reels/Videos), YouTube, TikTok, Instagram, Twitter/X y más</p>
+        </div>
+        <div class="mode-toggle">
+          <button class="toggle-tab active" id="tab-single">Individual</button>
+          <button class="toggle-tab" id="tab-batch">Por Lotes</button>
+        </div>
+      </div>
+
+      <!-- Single URL Input View -->
+      <div id="single-input-view" class="input-view">
+        <div class="url-input-container">
+          <div class="input-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </div>
+          <input 
+            type="text" 
+            id="url-input" 
+            placeholder="Pega el enlace del video aquí (ej: https://www.facebook.com/share/r/...)"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button class="btn-paste" id="btn-paste" title="Pegar del portapapeles">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            </svg>
+            <span>Pegar</span>
+          </button>
+          <button class="btn-clear hidden" id="btn-clear" title="Borrar">✕</button>
+        </div>
+
+        <!-- Detected Platform Badge -->
+        <div class="detection-row">
+          <div class="platform-badge-container" id="platform-badge-container">
+            <span class="badge-placeholder">Introduce un enlace para detectar la plataforma</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Batch URL Input View -->
+      <div id="batch-input-view" class="input-view hidden">
+        <div class="batch-textarea-wrap">
+          <textarea 
+            id="batch-urls" 
+            placeholder="Pega varios enlaces (uno por línea):
+https://www.facebook.com/share/r/...
+https://youtu.be/...
+https://tiktok.com/@..."
+            rows="4"
+          ></textarea>
+        </div>
+        <div class="batch-info" id="batch-info">0 enlaces detectados</div>
+      </div>
+
+      <!-- Quality and Options Row -->
+      <div class="options-row">
+        <div class="options-group">
+          <span class="options-label">Calidad:</span>
+          <div class="segmented-control" id="quality-selector">
+            <button class="seg-btn active" data-quality="1080" data-mode="video">
+              <span class="seg-badge">HD</span>
+              <span>1080p</span>
+            </button>
+            <button class="seg-btn" data-quality="720" data-mode="video">
+              <span>720p</span>
+            </button>
+            <button class="seg-btn" data-quality="480" data-mode="video">
+              <span>480p</span>
+            </button>
+            <button class="seg-btn" data-quality="audio" data-mode="audio">
+              <span>🎵 MP3 (Audio)</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn-download" id="btn-download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="download-btn-text">Descargar Video</span>
+        </button>
+      </div>
+
+      <!-- Active Download Progress Card -->
+      <div class="download-progress-box hidden" id="download-progress-box">
+        <div class="progress-header">
+          <div class="progress-title-wrap">
+            <div class="progress-spinner" id="progress-spinner"></div>
+            <div>
+              <h4 class="progress-title" id="progress-title">Procesando video...</h4>
+              <p class="progress-sub" id="progress-sub">Analizando flujo de audio y video</p>
+            </div>
+          </div>
+          <div class="progress-metrics">
+            <span class="metric-percent" id="metric-percent">0%</span>
+            <span class="metric-speed" id="metric-speed">-- MB/s</span>
+          </div>
+        </div>
+
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="progress-footer">
+          <span class="progress-eta" id="progress-eta">Calculando tiempo...</span>
+          <span class="progress-status-tag" id="progress-status-tag">En progreso</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Library & Downloads Section -->
+    <section class="card library-card">
+      <div class="library-header">
+        <div class="library-title-group">
+          <h2 class="library-title">Mis Descargas</h2>
+          <span class="library-count" id="library-count">0</span>
+        </div>
+        <div class="library-actions">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="library-search" placeholder="Buscar archivo...">
+          </div>
+        </div>
+      </div>
+
+      <div class="library-list" id="library-list">
+        <!-- Rendered dynamically -->
+        <div class="library-empty">
+          <div class="empty-icon">🎬</div>
+          <p>No hay descargas registradas todavía</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Video Preview Modal -->
+  <div class="modal-overlay hidden" id="preview-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-video-title">Reproduciendo Video</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <video id="modal-video-player" controls preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
